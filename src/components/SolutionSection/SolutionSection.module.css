@@ -1,0 +1,88 @@
+.section {
+  background: var(--background);
+  padding: var(--section-padding-y) 0;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.label {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--green-primary);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  color: var(--text-primary);
+  margin-bottom: 56px;
+  max-width: 640px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  border-color: rgba(56, 255, 90, 0.3);
+  box-shadow: 0 0 30px rgba(56, 255, 90, 0.06);
+  transform: translateY(-4px);
+}
+
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(56, 255, 90, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--green-neon);
+  font-size: 1.3rem;
+}
+
+.cardTitle {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.cardDesc {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.82rem;
+  color: rgb(0, 0, 0);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

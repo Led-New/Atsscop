@@ -1,0 +1,280 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.modal {
+  background: linear-gradient(145deg, #111, #0a0a0a);
+  border: 1px solid rgba(0, 255, 170, 0.2);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 550px;
+  padding: 3rem;
+  position: relative;
+  box-shadow: 0 0 50px rgba(0, 255, 170, 0.1), inset 0 0 20px rgba(0, 255, 170, 0.05);
+  color: #fff;
+  font-family: var(--font-oxygen), sans-serif;
+  overflow: hidden;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, transparent, var(--green-neon, #00ffaa), transparent);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.closeBtn:hover {
+  background: var(--green-neon, #00ffaa);
+  color: #000;
+  transform: rotate(90deg);
+}
+
+.title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+}
+
+.subtitle {
+  color: #a0a0a0;
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.dropzone {
+  border: 2px dashed rgba(0, 255, 170, 0.3);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 2rem;
+  background: rgba(0, 255, 170, 0.03);
+}
+
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone.dragging, .dropzone:hover {
+  border-color: var(--green-neon, #00ffaa);
+  background: rgba(0, 255, 170, 0.08);
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 255, 170, 0.1);
+}
+
+.icon {
+  color: var(--green-neon, #00ffaa);
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 170, 0.5));
+}
+
+.dropzone h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.dropzone p {
+  color: #888;
+  font-size: 0.95rem;
+}
+
+.createCVBox {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.createCVBox p {
+  color: #e0e0e0;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.createBtn {
+  background: transparent;
+  border: 2px solid var(--green-neon, #00ffaa);
+  color: var(--green-neon, #00ffaa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.createBtn:hover {
+  background: var(--green-neon, #00ffaa);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Scan State with cool laser line */
+.scanState {
+  text-align: center;
+  padding: 3rem 0;
+  position: relative;
+}
+
+.documentContainer {
+  position: relative;
+  width: 120px;
+  height: 160px;
+  margin: 0 auto 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.scanLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--green-neon, #00ffaa);
+  box-shadow: 0 0 15px 5px rgba(0, 255, 170, 0.5);
+  animation: scan 2s ease-in-out infinite alternate;
+}
+
+.scanIcon {
+  color: rgba(255, 255, 255, 0.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.scanTitle {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.scanSubtitle {
+  color: var(--green-neon, #00ffaa);
+  margin-bottom: 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.progressContainer {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #00b377, var(--green-neon, #00ffaa));
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.6);
+}
+
+.scanText {
+  color: #ccc;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Success State */
+.successState {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.successIcon {
+  color: var(--green-neon, #00ffaa);
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 170, 0.6));
+}
+
+.successTitle {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.successSubtitle {
+  color: #aaa;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.viewReportBtn {
+  background: var(--green-neon, #00ffaa);
+  color: #000;
+  border: none;
+  width: 100%;
+  padding: 1.2rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.viewReportBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 255, 170, 0.4);
+}

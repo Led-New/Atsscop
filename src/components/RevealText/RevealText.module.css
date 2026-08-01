@@ -1,0 +1,9 @@
+.revealContainer {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+}
+.revealWord {
+  display: inline-block;
+  white-space: pre;
+}

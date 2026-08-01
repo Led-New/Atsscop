@@ -1,0 +1,75 @@
+.section {
+  width: 100%;
+  padding: 80px 0;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: -60px; /* Pull it up slightly into the hero section if needed */
+  z-index: 5;
+}
+
+.waveContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  width: 100%;
+  max-width: 1400px;
+  padding: 40px var(--section-padding-x);
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(60px, 8vw, 72px);
+  height: clamp(60px, 8vw, 72px);
+  border-radius: 16px;
+  background: var(--green-soft);
+  color: var(--green-primary);
+  box-shadow: 0 10px 20px rgba(31, 189, 51, 0.08);
+  border: 1px solid rgba(31, 189, 51, 0.15);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.iconWrapper:hover {
+  transform: scale(1.1) !important; /* Override framer motion temporarily on hover if needed, or just let it wave */
+  box-shadow: 0 20px 40px rgba(31, 189, 51, 0.15);
+  border-color: rgba(31, 189, 51, 0.3);
+}
+
+/* Fades on the sides to make it blend with background if it gets too wide */
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, var(--background), transparent);
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, var(--background), transparent);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 0;
+    margin-top: -30px;
+  }
+  
+  .waveContainer {
+    gap: 1.5rem;
+    padding: 20px 16px;
+  }
+}

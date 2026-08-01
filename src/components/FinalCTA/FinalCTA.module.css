@@ -1,0 +1,79 @@
+.section {
+  background: var(--background-dark);
+  padding: var(--section-padding-y) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradientBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 80%,
+    rgba(56, 255, 90, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.titleAccent {
+  color: var(--green-neon);
+  text-shadow: 0 0 40px rgba(56, 255, 90, 0.3);
+}
+
+.subtitle {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  color: rgba(0, 0, 0, 0.5);
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 48px;
+  background: var(--green-neon);
+  color: var(--background-dark);
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  border: 2px solid var(--green-neon);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.ctaButton:hover {
+  background: transparent;
+  color: var(--green-neon);
+  box-shadow: 0 0 40px rgba(56, 255, 90, 0.25),
+              0 0 80px rgba(56, 255, 90, 0.1);
+  transform: translateY(-2px);
+}
+
+.logoSmall {
+  margin-top: 56px;
+  font-family: var(--font-title), 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: rgb(4, 128, 25);
+  letter-spacing: 0.15em;
+}

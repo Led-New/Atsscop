@@ -1,0 +1,234 @@
+.section {
+  background: var(--background);
+  padding: var(--section-padding-y) 0;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.label {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--green-primary);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  color: var(--text-light);
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.dashboard {
+  background: var(--card-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.dashTop {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.scoreCircle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.scoreCircleRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top-color: #ff6b35;
+  border-right-color: #ff6b35;
+  transform: rotate(-45deg);
+}
+
+.scoreNumber {
+  font-family: var(--font-title), 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ff6b35;
+  line-height: 1;
+}
+
+.scoreLabel {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.statusRed {
+  background: rgba(255, 59, 48, 0.12);
+  color: #ff3b30;
+  border: 1px solid rgba(255, 59, 48, 0.25);
+}
+
+.metricsCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 200px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metricLabel {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.metricValue {
+  font-family: var(--font-title), 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.metricBar {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.metricFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fillOrange { background: #ff6b35; }
+.fillGreen { background: var(--green-primary); }
+.fillYellow { background: #fbbf24; }
+
+.dashDivider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 8px 0;
+}
+
+.dashBottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dashCard {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.dashCardTitle {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.criticalList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.criticalItem {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.criticalItem::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-size: 1rem;
+  color: #ff3b30;
+}
+
+.suggestionItem {
+  font-family: var(--font-body), 'Oxygen', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.suggestionItem::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-size: 1rem;
+  color: var(--green-primary);
+}
+
+@media (max-width: 768px) {
+  .dashTop {
+    flex-direction: column;
+    align-items: center;
+  }
+  .dashBottom {
+    grid-template-columns: 1fr;
+  }
+  .dashboard {
+    padding: 24px;
+  }
+}
